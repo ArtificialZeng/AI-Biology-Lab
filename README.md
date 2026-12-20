@@ -4,13 +4,13 @@ Research in quantitative developmental biology, computational biology and mathem
 
 [中文](README.zh-CN.md) · [All projects](docs/PROJECT_INDEX.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Reviewer guide](docs/VALIDATION.md)
 
-## Codex and Antigravity · 36 ranked studies
+## Codex and Antigravity · 41 ranked studies
 
 [Evidence atlas](projects/biology-evidence-atlas/ENGLISH.md) · [中文成果表](projects/biology-evidence-atlas/README.md) · [Reproduction](projects/biology-evidence-atlas/REPRODUCTION.md) · [TSV](projects/biology-evidence-atlas/catalog.tsv)
 
-**Updated December 20, 2026** · The 36 studies are ranked by strength of evidence and scientific contribution. The highest internal grade is **B+**.
+**Updated December 21, 2026** · Ranked by strength of evidence and scientific contribution, including failed replications and archived claims. The highest internal grade is **B+**.
 
-**Latest check** · In study 8, [paired rps14 measurements](projects/biology-evidence-atlas/reports/joint.md) showed the predicted direction in five of six new samples, falling short of the prespecified test. See also [silique data](projects/biology-evidence-atlas/reports/terminal.md). [Earlier work on clpP ends](projects/biology-evidence-atlas/reports/priority.md) limits the novelty of study 18.
+**Five new splicing studies** · In [GAPDH](projects/biology-evidence-atlas/studies/gapdh.md), two different orders can each rank first given the same observations. Only one external file passed the [RPS21 test](projects/biology-evidence-atlas/studies/rps21.md). All five analyses by Codex await independent review.
 
 | Rank | Topic | Finding and limits | Grade |
 | ---: | --- | --- | --- |
@@ -18,46 +18,43 @@ Research in quantitative developmental biology, computational biology and mathem
 | 2 | [Random hold requirements and waiting](projects/biology-evidence-atlas/studies/waiting.md) | A longer required hold predicted less long waiting on the next trial. The effect recurred in a further 71 mice. | B+ |
 | 3 | [Small wheel movements before the stimulus](projects/biology-evidence-atlas/studies/quiet.md) | A directional association in 178 mice yielded only a 0.07% relative reduction in prediction error. | B+ |
 | 4 | [Wheel reversal and choice repetition](projects/biology-evidence-atlas/studies/reward.md) | Movement and choice diverged within related tasks. A joint test in a different task failed. | B+ |
-| 5 | [Depth and embryo volume estimates](projects/biology-evidence-atlas/studies/embryo.md) | Two imaging datasets show how embryo orientation affects apparent compensation across divisions. | B |
-
-<details>
-<summary><strong>Show ranks 6–36 with findings and evidence grades</strong></summary>
-
-| Rank | Topic | Finding and limits | Grade |
-| ---: | --- | --- | --- |
-| 6 | [Direction errors and recovery](projects/biology-evidence-atlas/studies/denominator.md) | Across 417,764 comparable trials, improving conditional accuracy did not raise the overall frequency of corrections. | B |
-| 7 | [One-base alignment shift in maize](projects/biology-evidence-atlas/studies/maize-end.md) | All 662 paired observations in one end class shifted by one base with the adapter and returned after trimming. Controls showed 0/7,388. | B |
-| 8 | [Arabidopsis rps14 ends and editing](projects/biology-evidence-atlas/studies/rps14.md) | Shorter-end records showed 4.24 and 8.56 percentage points more editing at two sites. The sample-level signs agreed in 11/13 and 13/14 informative comparisons. Transfer across stages is uncertain. | B |
-| 9 | [Plastid psaC transcript ends](projects/biology-evidence-atlas/studies/plastid.md) | Six libraries contained 1,579 reads with both specified boundaries. The structural screen had no two-pair hits after correction. | B |
-| 10 | [LHCA2 and LHCA4 in constant light](projects/biology-evidence-atlas/studies/antenna.md) | Two antenna transcripts changed relative rank. A separate eight-library study supported the relative change. | B |
-| 11 | [Choice history across training](projects/biology-evidence-atlas/studies/training.md) | Longitudinal observations in 230 mice differ by training stage. Two predictions in another task failed. | B |
-| 12 | [Audiovisual conflict](projects/biology-evidence-atlas/studies/modality.md) | Reward predicted action repetition more clearly than reuse of a sensory modality. | B |
-| 13 | [Distal ABCI11 splicing](projects/biology-evidence-atlas/studies/abci11.md) | Three local forms recurred. The 83-nt exon had annotation precedent and the genotype comparison failed. | B · annotation |
-| 14 | [U36a and U38](projects/biology-evidence-atlas/studies/u36.md) | Long reads support two known junctions. The archive provides additional observations. | B · annotation |
-| 15 | [Age and transcript length](projects/biology-evidence-atlas/studies/aging.md) | The conditional slope weakened after adjustment for ribosomal fraction. | B− |
-| 16 | [Rice rps14 and transfer across species](projects/biology-evidence-atlas/studies/rice-edit.md) | The strict test missed in rice. Auxiliary readouts were positive, while four adequately covered poplar libraries went the other way at site 149. | C+ |
-| 17 | [Predicting known chloroplast editing states](projects/biology-evidence-atlas/studies/edit-prediction.md) | Sixteen sites were informative. Mean AUC fell from 0.660 to 0.494 after selection and matching. | C+ |
-| 18 | [clpP transcript ends and editing](projects/biology-evidence-atlas/studies/clpp.md) | Four held-out libraries supported the direction. Paired Illumina fragments were too sparse to test both windows. | C+ |
-| 19 | [LHCB4 under high light](projects/biology-evidence-atlas/studies/light.md) | The relative response depends on the member, time and dataset. | C+ |
-| 20 | [Recovery versus continued light](projects/biology-evidence-atlas/studies/recovery.md) | A four-group interaction awaits a comparable independent study. | C+ |
-| 21 | [PsbQ abundance](projects/biology-evidence-atlas/studies/psbq.md) | A time-specific contrast survived a held-out check with a correction to the protein identifier. | C+ |
-| 22 | [Co-migration of rice proteins](projects/biology-evidence-atlas/studies/rice.md) | Cross-species evidence weakened after revised protein attribution and workbook joins. | C+ |
-| 23 | [PPD5 and PsbP1](projects/biology-evidence-atlas/studies/lumen.md) | Related proteins and migration profiles argue against a specific stable complex. | C+ |
-| 24 | [ndhD boundaries](projects/biology-evidence-atlas/studies/ndhd.md) | The original directional prediction failed. Broadening the windows changes the interpretation. | Exploratory |
-| 25 | [Clustering within gamete labels](projects/biology-evidence-atlas/studies/crossover.md) | Short crossover intervals clustered in one dataset. Label mixtures remain plausible. | One study |
-| 26 | [Other RNA junctions](projects/biology-evidence-atlas/studies/native.md) | A further 28 million read pairs did not add support for the SnoR92 junction. | Exploratory |
-| 27 | [Known RNA calibration](projects/biology-evidence-atlas/studies/audit-rfam.md) | 28 of 687 sampled seeds failed their own model threshold. Only 3 of 23 families passed the two-pair criterion. | Method audit |
-| 28 | [Archive identity and dependence](projects/biology-evidence-atlas/studies/archive-identity.md) | Sixteen poplar runs form eight pairs with identical sequence multisets. Adjacent records were dependent in a separate long-read study. | 数据核查 |
-| 29 | [Workbook and column identity](projects/biology-evidence-atlas/studies/audit-matrix.md) | Three checks locate discrepancies without inferring experimental assignments. | Data audit |
-| 30 | [Small RNA annotations](projects/biology-evidence-atlas/studies/audit-sno.md) | Interval rules and copy ambiguity affect reproducibility. | Data audit |
-| 31 | [Light, salt and temperature](projects/biology-evidence-atlas/studies/saltheat.md) | Sample identity conflicts led to withdrawal of the physiological interpretation. | Withdrawn |
-| 32 | [Cell division memory](projects/biology-evidence-atlas/studies/division.md) | Available lineages did not distinguish the competing models. | Inconclusive |
-| 33 | [Translation and turnover](projects/biology-evidence-atlas/studies/translation.md) | The candidate datasets lack comparable measurements. | Closed |
-| 34 | [tRNA modification and fragments](projects/biology-evidence-atlas/studies/trna.md) | Full-length and fragment reads cannot establish the prior state of one molecule. | Closed |
-| 35 | [Crossover models](projects/biology-evidence-atlas/studies/exchange.md) | Spatial resolution and biological clustering limit separation of mechanisms. | Inconclusive |
-| 36 | [HARP-GExY](projects/biology-evidence-atlas/studies/harp.md) | Inconsistent denominators and non-independent observations invalidate the original novelty claim. | Archived |
-
-</details>
+| 5 | [GAPDH and the limits of splice-order inference](projects/biology-evidence-atlas/studies/gapdh.md) | Four exact distributions fit the same intermediate counts. Either of two orders can rank first under the same observation weights. | B+ |
+| 6 | [Depth and embryo volume estimates](projects/biology-evidence-atlas/studies/embryo.md) | Two imaging datasets show how embryo orientation affects apparent compensation across divisions. | B |
+| 7 | [Direction errors and recovery](projects/biology-evidence-atlas/studies/denominator.md) | Across 417,764 comparable trials, improving conditional accuracy did not raise the overall frequency of corrections. | B |
+| 8 | [One-base alignment shift in maize](projects/biology-evidence-atlas/studies/maize-end.md) | All 662 paired observations in one end class shifted by one base with the adapter and returned after trimming. Controls showed 0/7,388. | B |
+| 9 | [Arabidopsis rps14 ends and editing](projects/biology-evidence-atlas/studies/rps14.md) | Shorter-end records showed 4.24 and 8.56 percentage points more editing at two sites. The sample-level signs agreed in 11/13 and 13/14 informative comparisons. Transfer across stages is uncertain. | B |
+| 10 | [Plastid psaC transcript ends](projects/biology-evidence-atlas/studies/plastid.md) | Six libraries contained 1,579 reads with both specified boundaries. The structural screen had no two-pair hits after correction. | B |
+| 11 | [LHCA2 and LHCA4 in constant light](projects/biology-evidence-atlas/studies/antenna.md) | Two antenna transcripts changed relative rank. A separate eight-library study supported the relative change. | B |
+| 12 | [Choice history across training](projects/biology-evidence-atlas/studies/training.md) | Longitudinal observations in 230 mice differ by training stage. Two predictions in another task failed. | B |
+| 13 | [Audiovisual conflict](projects/biology-evidence-atlas/studies/modality.md) | Reward predicted action repetition more clearly than reuse of a sensory modality. | B |
+| 14 | [Distal ABCI11 splicing](projects/biology-evidence-atlas/studies/abci11.md) | Three local forms recurred. The 83-nt exon had annotation precedent and the genotype comparison failed. | B · annotation |
+| 15 | [U36a and U38](projects/biology-evidence-atlas/studies/u36.md) | Long reads support two known junctions. The archive provides additional observations. | B · annotation |
+| 16 | [Age and transcript length](projects/biology-evidence-atlas/studies/aging.md) | The conditional slope weakened after adjustment for ribosomal fraction. | B− |
+| 17 | [RPS21 and two possible processing routes](projects/biology-evidence-atlas/studies/rps21.md) | Only one of 285 comparisons passed correction, in H358. Merging repeated endpoints removed significance. Two models fit the counts. | C+ |
+| 18 | [Complementary states of four introns](projects/biology-evidence-atlas/studies/complements.md) | Two comparisons in an external K562 study gave adjusted p values of 0.0058 and 0.0045. Only nine genes informed each comparison. | C+ |
+| 19 | [Can two hidden classes explain four introns?](projects/biology-evidence-atlas/studies/states.md) | Of 21 windows with repeated evidence against a two-class model, five across three genes survived stricter checks. A continuous hidden factor remains possible. | C+ |
+| 20 | [Conditional association in RPL10 and a 56-gene panel](projects/biology-evidence-atlas/studies/rpl10.md) | An association changed sign in all 16 tables after conditioning on two other introns. None of eight external tests met the criteria. | C+ |
+| 21 | [Rice rps14 and transfer across species](projects/biology-evidence-atlas/studies/rice-edit.md) | The strict test missed in rice. Auxiliary readouts were positive, while four adequately covered poplar libraries went the other way at site 149. | C+ |
+| 22 | [Predicting known chloroplast editing states](projects/biology-evidence-atlas/studies/edit-prediction.md) | Sixteen sites were informative. Mean AUC fell from 0.660 to 0.494 after selection and matching. | C+ |
+| 23 | [clpP transcript ends and editing](projects/biology-evidence-atlas/studies/clpp.md) | Four held-out libraries supported the direction. Paired Illumina fragments were too sparse to test both windows. | C+ |
+| 24 | [LHCB4 under high light](projects/biology-evidence-atlas/studies/light.md) | The relative response depends on the member, time and dataset. | C+ |
+| 25 | [Recovery versus continued light](projects/biology-evidence-atlas/studies/recovery.md) | A four-group interaction awaits a comparable independent study. | C+ |
+| 26 | [PsbQ abundance](projects/biology-evidence-atlas/studies/psbq.md) | A time-specific contrast survived a held-out check with a correction to the protein identifier. | C+ |
+| 27 | [Co-migration of rice proteins](projects/biology-evidence-atlas/studies/rice.md) | Cross-species evidence weakened after revised protein attribution and workbook joins. | C+ |
+| 28 | [PPD5 and PsbP1](projects/biology-evidence-atlas/studies/lumen.md) | Related proteins and migration profiles argue against a specific stable complex. | C+ |
+| 29 | [ndhD boundaries](projects/biology-evidence-atlas/studies/ndhd.md) | The original directional prediction failed. Broadening the windows changes the interpretation. | Exploratory |
+| 30 | [Clustering within gamete labels](projects/biology-evidence-atlas/studies/crossover.md) | Short crossover intervals clustered in one dataset. Label mixtures remain plausible. | One study |
+| 31 | [Other RNA junctions](projects/biology-evidence-atlas/studies/native.md) | A further 28 million read pairs did not add support for the SnoR92 junction. | Exploratory |
+| 32 | [Known RNA calibration](projects/biology-evidence-atlas/studies/audit-rfam.md) | 28 of 687 sampled seeds failed their own model threshold. Only 3 of 23 families passed the two-pair criterion. | Method audit |
+| 33 | [Archive identity and dependence](projects/biology-evidence-atlas/studies/archive-identity.md) | Sixteen poplar runs form eight pairs with identical sequence multisets. Adjacent records were dependent in a separate long-read study. | 数据核查 |
+| 34 | [Workbook and column identity](projects/biology-evidence-atlas/studies/audit-matrix.md) | Three checks locate discrepancies without inferring experimental assignments. | Data audit |
+| 35 | [Small RNA annotations](projects/biology-evidence-atlas/studies/audit-sno.md) | Interval rules and copy ambiguity affect reproducibility. | Data audit |
+| 36 | [Light, salt and temperature](projects/biology-evidence-atlas/studies/saltheat.md) | Sample identity conflicts led to withdrawal of the physiological interpretation. | Withdrawn |
+| 37 | [Cell division memory](projects/biology-evidence-atlas/studies/division.md) | Available lineages did not distinguish the competing models. | Inconclusive |
+| 38 | [Translation and turnover](projects/biology-evidence-atlas/studies/translation.md) | The candidate datasets lack comparable measurements. | Closed |
+| 39 | [tRNA modification and fragments](projects/biology-evidence-atlas/studies/trna.md) | Full-length and fragment reads cannot establish the prior state of one molecule. | Closed |
+| 40 | [Crossover models](projects/biology-evidence-atlas/studies/exchange.md) | Spatial resolution and biological clustering limit separation of mechanisms. | Inconclusive |
+| 41 | [HARP-GExY](projects/biology-evidence-atlas/studies/harp.md) | Inconsistent denominators and non-independent observations invalidate the original novelty claim. | Archived |
 
 ## Featured results
 
