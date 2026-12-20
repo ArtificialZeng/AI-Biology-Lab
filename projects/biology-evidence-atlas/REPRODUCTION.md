@@ -10,8 +10,10 @@
 python -I projects/biology-evidence-atlas/analysis/verify.py
 ```
 
-脚本核验本项目的 SHA256SUMS、表头和列数、36 项中英文目录及内部链接，复算或核对以下主要数字。
+脚本核验本项目的 SHA256SUMS、表头和列数、41 项中英文目录及内部链接，复算或核对以下主要数字。
 
+- 两版仓库首页、项目索引、两种语言的排名和证据卡片是否同步，首页有无折叠其中的条目。
+- GAPDH 的四个精确分布、四处剪接状态的复核数量、RPL10 条件方向、互补组合的精确尾概率和 RPS21 的外部检验。
 - 小鼠任务中的分配机会、静止要求、留出预测误差与错误起步分母。
 - 35 个可评分组合、720 种列排列、48 列核查、228 个植物结构窗口及 17 库覆盖。
 - 76 项校正后比较的交集及更严格的检查、13 库编辑分子分母与按文库分层比值比、Illumina 检查的可判数。
@@ -60,10 +62,20 @@ python analysis/recheck.py artifacts/Rfam.cm artifacts/control-run
 
 ## 第 17 和 18 轮补充检验
 
-[角果复核](reports/terminal.md)和[地上部样本](reports/joint.md)归入第 8 项。[先例记录](reports/priority.md)同步解释第 18 项。来源指纹增加两个本地报告的三次映射，公开报告用仓库相对链接。本轮新增的 terminal 和 joint 表中，缺失或不适用的字段记为 NA。各课题沿用已有等级。
+[角果复核](reports/terminal.md)和[地上部样本](reports/joint.md)归入 [rps14](studies/rps14.md)。[先例记录](reports/priority.md)同步解释 [clpP](studies/clpp.md)。来源指纹增加两个本地报告的三次映射，公开报告用仓库相对链接。本轮新增的 terminal 和 joint 表中，缺失或不适用的字段记为 NA。各课题沿用已有等级。
 
 - [terminal](data/terminal/) 的 allBySample305 和 allSummary305 按材料、基因型、重复和模型记录。T、K、main 分别指角果、双突变和主口径。AT、AC、BT、BC 是两端各自的 T、C 计数。
 - [joint](data/joint/) 的 runs361 记录 17 份文库，archives361 给出新增归档的校验信息。confirm358 记录按 15 个字段逐条比对的结果。allUnit345 和 allScore345 以 a/nA 表示长组，c/nB 表示短组，按分母乘积除以两组分母之和加权。allGate345 区分主要检验和辅助比较。fullStats348 使用较宽的比对口径，不能替换主要检验。
 - final350 和 pairs350 保留纳入和未纳入的全部 286 对。scores356 与 gates356 检验外推预测。3′ 与 5′ 的模型均只用旧 F 六库训练，F 中四份文库与 A 来自同一项目，使用不同样本。表中每个模型的损失为自然对数损失，越低越好。
 - templates360、targets360、bounds360 及 mixture360 描述不同模板的配平误差。cost363 按精确配平求最小权重变化。mass 是权重总变差，peak 是各坐标相对权重倍数中的最大值。costWeights363 给出可行权重和不等式乘子，dual363 给出四个状态的等式乘子。检查脚本逐项比较原问题和对偶目标，容差为 10⁻⁸。
 - 主检查还逐行核对仓库两份首页与成果目录的排名、链接、文字和等级。验证从汇总及逐样本表开始，不包含原始测序数据重比对，也不以归档中的读段数量代替生物学重复。
+
+## 复算第 19 至 23 轮的剪接结果
+
+[剪接汇总数据](data/splicing/)只含汇总计数、分布和检验结果。NA 表示缺失或不适用。部分研究使用相同的细胞系和文件。复算从已提取的计数开始，无法检查上游比对选择或确立生物学因果关系。按内部评级区分数学证明与观察关联。
+
+- [GAPDH](studies/gapdh.md) 的 gapdh、weights、initial、paths 分别记录分层计数、共同状态概率和观测权重、有理数起点、最终精确解。核验器对 a+b√30 进行有理数运算，检查下界、正性、各阶段边际概率、转移约束与第一名。
+- [隐藏类别](studies/states.md)的 windows 收录 21 个入选窗口，fullOutsideRepeat 为严格口径。这里只能核对已入选窗口的数量和分布，无法据此重建最初的 908,380 项检验。
+- [RPL10](studies/rpl10.md) 的 rpl10 按表编号与口径排列。any 与 xor 的四个后缀分别表示 B、D 的状态。panel 中 ENCODE、CD4、POINT、Nuclear 为原定外部比较。其余为同团队追加分析。panel 端点包含 56 个基因。
+- [四处互补状态](studies/complements.md)的 products 按文件和基因列出固定边际下有信息的四格。每层对角线为 L 的两个互补状态，另一对为 I 或 N。通过超几何分布卷积核对 sensitivity 中的精确右尾。all 与 strict 等不同口径共用记录。
+- [RPS21](studies/rps21.md) 的 candidates 和 followup 收录三位名单和两类名单的同团队复核。states 为 19 个问题、15 份外部文件、4 种判读条件下的完整状态计数，x 后数字为按转录方向排列的二进制状态所对应的十进制数。external 记录同一组的概率。主要口径用位置容差 6 和最低比对质量 20，其余三组为敏感性检验。h358 给出另三种处理的四格。models 与 range 用于核对两个模型和区间反例。

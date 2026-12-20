@@ -3,11 +3,17 @@ on:
   pull_request:
     paths:
       - 'projects/biology-evidence-atlas/**'
+      - 'README.md'
+      - 'README.zh-CN.md'
+      - 'docs/PROJECT_INDEX.md'
       - '.github/workflows/biology-evidence-atlas.yml'
   push:
     branches: [main]
     paths:
       - 'projects/biology-evidence-atlas/**'
+      - 'README.md'
+      - 'README.zh-CN.md'
+      - 'docs/PROJECT_INDEX.md'
       - '.github/workflows/biology-evidence-atlas.yml'
 permissions:
   contents: read

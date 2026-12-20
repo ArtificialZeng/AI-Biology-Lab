@@ -4,6 +4,7 @@ import csv
 import hashlib
 import math
 import re
+import runpy
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
@@ -34,8 +35,8 @@ def single(v, **filters):
 
 def check_docs():
     catalog = rows("catalog.tsv")
-    assert [int(r["rank"]) for r in catalog] == list(range(1, 37))
-    assert len({r["record"] for r in catalog}) == 36
+    assert [int(r["rank"]) for r in catalog] == list(range(1, 42))
+    assert len({r["record"] for r in catalog}) == 41
     levels = {"B+": 0, "B": 1, "B，注释": 1, "B−": 2, "C+": 3}
     grades = [levels.get(r["grade"], 4) for r in catalog]
     assert grades == sorted(grades)
@@ -44,7 +45,7 @@ def check_docs():
         for name in ["README.md", "ENGLISH.md"]:
             assert "](" + r["record"] + ")" in (HERE / name).read_text(encoding="utf8")
     sources = rows("provenance.tsv")
-    assert len(sources) == 98 and len({r["sha256"] for r in sources}) == 84
+    assert len(sources) == 110 and len({r["sha256"] for r in sources}) == 95
     index = (HERE / "README.md").read_text(encoding="utf-8")
     english = (HERE / "ENGLISH.md").read_text(encoding="utf-8")
     for r in catalog:
@@ -77,7 +78,7 @@ def check_docs():
                 )
             ), p
             tables += 1
-    assert tables == 192
+    assert tables == 195
     print(tables, "embedded tables and", len(sources), "source mappings checked")
     for p in HERE.rglob("*.md"):
         for uri in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf8")):
@@ -106,6 +107,14 @@ def check_front_pages():
             line for line in section.splitlines() if re.match(r"^\| \d+ \|", line)
         ]
         assert len(ranked) == len(catalog)
+        assert "<details" not in section.lower(), name
+        expected = (
+            f"{len(catalog)} ranked studies"
+            if name == "README.md"
+            else f"{len(catalog)} 项研究成果"
+        )
+        assert expected in section.splitlines()[0], name
+        assert "\n".join(ranked) in section, name
         for item, line in zip(catalog, ranked):
             if name == "README.md":
                 start = "| " + item["rank"] + " | "
@@ -117,7 +126,11 @@ def check_front_pages():
             assert line == ref.replace("](studies/", "](" + prefix + "studies/"), line
         for uri in re.findall(r"\]\(([^)]+)\)", section):
             assert (HERE.parents[1] / uri).is_file(), uri
-    print("Both landing pages match all 36 study rows")
+    index = (HERE.parents[1] / "docs/PROJECT_INDEX.md").read_text(encoding="utf-8")
+    assert f"[{len(catalog)} 个课题的中文排序表](../{prefix}README.md)" in index
+    print(
+        "Both landing pages and the project index match all", len(catalog), "study rows"
+    )
 
 
 def check_joint():
@@ -554,6 +567,7 @@ if __name__ == "__main__":
         assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == h, name
     check_docs()
     check_front_pages()
+    runpy.run_path(str(HERE / "analysis/splicing.py"), run_name="__main__")
     check_joint()
     check_optima()
     check_mouse()
