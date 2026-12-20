@@ -6,9 +6,9 @@
 
 ## Codex 与 Antigravity 研究成果
 
-[全部 31 项，按重要性排序](projects/biology-evidence-atlas/README.md) · [复算说明](projects/biology-evidence-atlas/REPRODUCTION.md) · [机器可读目录](projects/biology-evidence-atlas/catalog.tsv)
+[全部 36 项，按重要性排序](projects/biology-evidence-atlas/README.md) · [复算说明](projects/biology-evidence-atlas/REPRODUCTION.md) · [机器可读目录](projects/biology-evidence-atlas/catalog.tsv)
 
-下表列出 2026 年 12 月 19–20 日本批研究的前五项。级别仅代表该批成果的内部证据评价。[已知 RNA 家族漏检校准](projects/biology-evidence-atlas/studies/audit-rfam.md)和 [clpP 末端与编辑](projects/biology-evidence-atlas/studies/clpp.md)另列完整的筛选结果与反证。
+下表列出 2026 年 12 月 19–20 日本批研究的前五项。级别仅代表该批成果的内部证据评价。新增[玉米比对偏移](projects/biology-evidence-atlas/studies/maize-end.md)和[拟南芥 rps14 末端与编辑](projects/biology-evidence-atlas/studies/rps14.md)。[已知 RNA 家族漏检校准](projects/biology-evidence-atlas/studies/audit-rfam.md)和 [clpP 末端与编辑](projects/biology-evidence-atlas/studies/clpp.md)另列完整的筛选结果与反证。
 
 | 排名 | 课题名 | 课题与创新概览 | 级别 |
 | ---: | --- | --- | --- |

@@ -5,6 +5,8 @@ import hashlib
 import math
 import re
 from collections import Counter
+from fractions import Fraction
+from itertools import combinations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
@@ -32,14 +34,17 @@ def single(v, **filters):
 
 def check_docs():
     catalog = rows("catalog.tsv")
-    assert [int(r["rank"]) for r in catalog] == list(range(1, 32))
-    assert len({r["record"] for r in catalog}) == 31
+    assert [int(r["rank"]) for r in catalog] == list(range(1, 37))
+    assert len({r["record"] for r in catalog}) == 36
+    levels = {"B+": 0, "B": 1, "B，注释": 1, "B−": 2, "C+": 3}
+    grades = [levels.get(r["grade"], 4) for r in catalog]
+    assert grades == sorted(grades)
     for r in catalog:
         assert r["topic"] in (HERE / r["record"]).read_text(encoding="utf8")
         for name in ["README.md", "ENGLISH.md"]:
             assert "](" + r["record"] + ")" in (HERE / name).read_text(encoding="utf8")
     sources = rows("provenance.tsv")
-    assert len(sources) == 85 and len({r["sha256"] for r in sources}) == 79
+    assert len(sources) == 95 and len({r["sha256"] for r in sources}) == 82
     index = (HERE / "README.md").read_text(encoding="utf-8")
     english = (HERE / "ENGLISH.md").read_text(encoding="utf-8")
     for r in catalog:
@@ -57,7 +62,7 @@ def check_docs():
             r[k] in card for k in ["analysis", "grade", "finding", "limitation"]
         ), r["record"]
     tables = 0
-    for p in (HERE / "studies").glob("*.md"):
+    for p in [*(HERE / "studies").glob("*.md"), *(HERE / "reports").glob("*.md")]:
         for block in p.read_text(encoding="utf-8").split("\n\n"):
             if not block.startswith("|"):
                 continue
@@ -72,7 +77,7 @@ def check_docs():
                 )
             ), p
             tables += 1
-    assert tables == 156
+    assert tables == 175
     print(tables, "embedded tables and", len(sources), "source mappings checked")
     for p in HERE.rglob("*.md"):
         for uri in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf8")):
@@ -247,6 +252,135 @@ def check_controls():
     )
 
 
+def exact_probability(tables):
+    """Convolve integer weights for the number of C calls in the short group."""
+    distribution = Counter({0: 1})
+    expected = Fraction(0)
+    denom, observed = 1, 0
+    for a, b, c, d in tables:
+        n, short, unedited = a + b + c + d, a + b, b + d
+        if not n:
+            continue
+        observed += b
+        expected += Fraction(short * unedited, n)
+        denom *= math.comb(n, unedited)
+        nxt = Counter()
+        for i in range(max(0, unedited - c - d), min(short, unedited) + 1):
+            count = math.comb(short, i) * math.comb(c + d, unedited - i)
+            for j, mass in distribution.items():
+                nxt[i + j] += count * mass
+        distribution = nxt
+    assert sum(distribution.values()) == denom
+    tail = sum(
+        mass
+        for i, mass in distribution.items()
+        if abs(i - expected) >= abs(observed - expected)
+    )
+    return Fraction(tail, denom)
+
+
+def check_ends():
+    source = {
+        r["run"]: r for r in rows("data/pai/sources261.tsv") if r["tissue"] != "F"
+    }
+    samples = {r["sample"]: (r["tissue"], r["rep"]) for r in source.values()}
+    assert len(source) == 18 and len(samples) == 15
+    assert total(source.values(), "count") == 45685464
+    records = rows("data/pai/observations.tsv")
+    assert len(records) == len({(r["run"], r["idx"]) for r in records}) == 6649
+    assert {r["run"] for r in records} == set(source)
+    assert Counter(r["lo"] for r in records) == {"36828": 3577, "36827": 3072}
+    by_sample = rows("data/pai/bySample272.tsv")
+    aggregate = rows("data/pai/aggregate272.tsv")
+    for site, truth in [
+        ("149", [2324, 2352, 1864, 1971]),
+        ("80", [1256, 1292, 1008, 1137]),
+    ]:
+        counts = Counter(
+            (source[t["run"]]["sample"], t["lo"], t["base" + site]) for t in records
+        )
+        tables = {}
+        signs = []
+        for sample in samples:
+            saved = single(by_sample, site=site, method="primary", sample=sample)
+            z = [counts[sample, lo, call] for lo in ("36828", "36827") for call in "TC"]
+            assert z == [int(saved[k]) for k in ("AT", "AC", "BT", "BC")]
+            tables[sample] = z
+            a, b, c, d = z
+            if min(a + b, c + d) >= 10 and a * d != b * c:
+                signs.append(a * d > b * c)
+        a, b, c, d = map(sum, zip(*tables.values()))
+        r = single(aggregate, site=site, method="primary")
+        assert (
+            [a, a + b, c, c + d] == [int(r[k]) for k in ("a", "nA", "c", "nB")] == truth
+        )
+        prob = exact_probability(tables.values())
+        assert math.isclose(float(prob), float(r["p"]), rel_tol=1e-10)
+        assert math.isclose(float(2 * prob), float(r["bonferroni"]), rel_tol=1e-10)
+        assert r["passed"] == "1" and 2 * prob < Fraction(1, 20)
+        assert int(r["samplesPlus"]) == sum(signs) and int(r["samplesUntied"]) == len(
+            signs
+        )
+        n = len(signs)
+        tail = min(sum(signs), n - sum(signs))
+        p = min(1, sum(math.comb(n, i) for i in range(tail + 1)) * 2 / 2**n)
+        assert math.isclose(float(r["sampleSignP"]), p)
+        for layout in [("D", "S", "T", "Y", "I"), ("D", "ST", "Y", "I")]:
+            unanimous = 0
+            for group in layout:
+                part = [v for u, v in tables.items() if samples[u][0] in group]
+                a, b, c, d = map(sum, zip(*part))
+                assert a * d > b * c
+                enough = [
+                    a * d > b * c for a, b, c, d in part if min(a + b, c + d) >= 10
+                ]
+                unanimous += int(len(enough) >= 2 and all(enough))
+            assert unanimous >= 2
+
+    ends = Counter((source[t["run"]]["sample"], t["lo"]) for t in records)
+    fractions = {
+        samples[u]: Fraction(ends[u, "36828"], ends[u, "36828"] + ends[u, "36827"])
+        for u in samples
+    }
+    for r in rows("data/pai/rpsContrast275.tsv"):
+        if "F" in r["contrast"]:
+            continue
+        reps = "123" if r["set"] == "full" else "23"
+        vals = [fractions[g, k] for g in r["contrast"] for k in reps]
+        n = len(reps)
+        d = (2 * sum(vals[:n]) - sum(vals)) / n
+        null = [(2 * sum(pair) - sum(vals)) / n for pair in combinations(vals, n)]
+        assert math.isclose(float(d), float(r["diff"]))
+        assert len(null) == int(r["permutations"])
+        assert math.isclose(
+            sum(abs(i) >= abs(d) for i in null) / len(null), float(r["p"])
+        )
+
+    maize = rows("data/independent/testsummary241.tsv")
+    test = [r for r in maize if r["species"] == "ZM" and r["group"] == "B"]
+    controls = [r for r in maize if r not in test]
+    assert total(test, "full") == 664
+    assert total(test, "pairs") == total(test, "shiftedRestored") == 662
+    assert total(controls, "pairs") == 7388 and total(controls, "shiftedRestored") == 0
+    poplar = rows("data/independent/ptOverlap234.tsv")
+    assert len(poplar) == 8 and all(
+        x["nFirst"] == x["nSecond"] == x["sameSeq"] for x in poplar
+    )
+    bulk = [
+        r
+        for r in rows("data/strand/bulk207.tsv")
+        if r["subset"] == "all" and r["orientation"] == "-"
+    ]
+    bulk.sort(key=lambda t: t["run"])
+    assert [(total(v, "edited"), total(v, "total")) for v in (bulk[:2], bulk[2:])] == [
+        (407, 494),
+        (387, 606),
+    ]
+    print(
+        "Plant RNA checks passed for the new observations, stage comparisons and controls"
+    )
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
@@ -258,6 +392,7 @@ if __name__ == "__main__":
     check_plant()
     check_rna()
     check_controls()
+    check_ends()
     print(
         "PASS. Aggregate checks only. No independent biological confirmation is implied."
     )

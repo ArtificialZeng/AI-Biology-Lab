@@ -6,9 +6,9 @@ Research in quantitative developmental biology, computational biology and mathem
 
 ## Codex and Antigravity research atlas
 
-[All 31 topics, ranked](projects/biology-evidence-atlas/ENGLISH.md) · [中文成果表](projects/biology-evidence-atlas/README.md) · [Reproduction](projects/biology-evidence-atlas/REPRODUCTION.md)
+[All 36 topics, ranked](projects/biology-evidence-atlas/ENGLISH.md) · [中文成果表](projects/biology-evidence-atlas/README.md) · [Reproduction](projects/biology-evidence-atlas/REPRODUCTION.md)
 
-The five highest-ranked findings in the December 19–20, 2026 analysis appear below. Grades describe the strength of evidence within this series. The [RNA control panel](projects/biology-evidence-atlas/studies/audit-rfam.md) and [clpP follow-up](projects/biology-evidence-atlas/studies/clpp.md) include failed checks and sensitivity analyses.
+The five highest-ranked findings in the December 19–20, 2026 analysis appear below. Grades describe the strength of evidence within this series. New results cover [maize alignment bias](projects/biology-evidence-atlas/studies/maize-end.md) and [chloroplast RNA editing](projects/biology-evidence-atlas/studies/rps14.md). The [RNA control panel](projects/biology-evidence-atlas/studies/audit-rfam.md) and [clpP follow-up](projects/biology-evidence-atlas/studies/clpp.md) include failed checks and sensitivity analyses.
 
 | Rank | Topic | Finding | Grade |
 | ---: | --- | --- | --- |

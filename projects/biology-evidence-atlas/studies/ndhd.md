@@ -28,3 +28,9 @@
 ## 可下载数据
 
 [f148run.tsv](../data/probe/f148run.tsv) · [d148run.tsv](../data/probe/d148run.tsv) · [c148run.tsv](../data/probe/c148run.tsv) · [cal162.tsv](../data/probe/cal162.tsv)
+
+### 新增外推检验
+
+只有两个位置满足评价条件，低于事先规定的三个。缺乏覆盖不能当作验证成功或生物效应为零。
+
+[评分记录](../data/strand/ndhdScores206.tsv) · [分析背景](../reports/strand.md)
