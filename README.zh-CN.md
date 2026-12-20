@@ -4,6 +4,20 @@
 
 [English](README.md) · [完整项目索引](docs/PROJECT_INDEX.md) · [复现说明](docs/REPRODUCIBILITY.md) · [同行评阅指南](docs/VALIDATION.md)
 
+## Codex 与 Antigravity 研究成果
+
+[全部 31 项，按重要性排序](projects/biology-evidence-atlas/README.md) · [复算说明](projects/biology-evidence-atlas/REPRODUCTION.md) · [机器可读目录](projects/biology-evidence-atlas/catalog.tsv)
+
+下表列出 2026 年 12 月 19–20 日本批研究的前五项。级别仅代表该批成果的内部证据评价。[已知 RNA 家族漏检校准](projects/biology-evidence-atlas/studies/audit-rfam.md)和 [clpP 末端与编辑](projects/biology-evidence-atlas/studies/clpp.md)另列完整的筛选结果与反证。
+
+| 排名 | 课题名 | 课题与创新概览 | 级别 |
+| ---: | --- | --- | --- |
+| 1 | [训练任务的刺激分配与选择反转](projects/biology-evidence-atlas/studies/allocation.md) | 在 12 个实验室的历史记录里，按刺激分配机会校正后，小鼠选择斜率从 +0.670 变为 −0.146。 | B+ |
+| 2 | [随机静止要求与下一次等待](projects/biology-evidence-atlas/studies/waiting.md) | 同场比较中，本次实际耗时长时，下次长等待率高 3.32 个百分点。本次随机要求更长时，下次长等待率低 1.09 个百分点。 | B+ |
+| 3 | [刺激前微动与下一次选择](projects/biology-evidence-atlas/studies/quiet.md) | 两批共 178 只小鼠的滚轮微动方向与下一次选择有关，留出实验室的预测误差仅改善约 0.07%。 | B+ |
+| 4 | [奖励后的运动反转与选择重复](projects/biology-evidence-atlas/studies/reward.md) | 小鼠获奖后更常反向转轮，下一次却更常重复原方向。同类任务内的两种行为可以分离。 | B+ |
+| 5 | [线虫胚胎的成像深度与体积分配](projects/biology-evidence-atlas/studies/embryo.md) | 两套成像资料显示，姐妹细胞在成像轴上的相对位置可以预测体积读数，混合不同朝向会影响跨代关联。 | B |
+
 ## 代表成果
 
 按科学问题的影响范围和证据强度排序。独立实证验证和精确数学证明随对应结论列出。
