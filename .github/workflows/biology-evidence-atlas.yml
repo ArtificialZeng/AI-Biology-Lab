@@ -1,0 +1,27 @@
+name: Biology evidence atlas
+on:
+  pull_request:
+    paths:
+      - 'projects/biology-evidence-atlas/**'
+      - '.github/workflows/biology-evidence-atlas.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/biology-evidence-atlas/**'
+      - '.github/workflows/biology-evidence-atlas.yml'
+permissions:
+  contents: read
+
+jobs:
+  aggregate:
+    name: Check rankings, tables and evidence totals
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I projects/biology-evidence-atlas/analysis/verify.py

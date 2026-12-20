@@ -1,0 +1,51 @@
+# 如何核查本批成果
+
+[课题排名](README.md) · [English guide](ENGLISH.md) · [来源指纹](provenance.tsv)
+
+## 离线检查
+
+从仓库根目录运行下列命令，需要 Python 3.10 或更新版本，无需联网或安装第三方包。
+
+```bash
+python -I projects/biology-evidence-atlas/analysis/verify.py
+```
+
+脚本核验本项目的 SHA256SUMS、表头和列数、31 项中英文目录及内部链接，复算或核对以下主要数字。
+
+- 小鼠任务中的分配机会、静止要求、留出预测误差与错误起步分母。
+- 35 个可评分组合、720 种列排列、48 列核查、228 个植物结构窗口及 17 库覆盖。
+- 76 项校正后比较的交集及更严格的检查、13 库编辑分子分母与按文库分层比值比、Illumina 检查的可判数。
+- RNA 校准的逐家族种子数、命中数、漏检子集和三种乘数下通过的家族数。
+
+核验使用公开版研究汇总表，不能代替原始档案重比对、逐项重跑历史分析或独立同行评议。来源指纹表列的是双方本地报告在汇编时的 SHA-256，并非本目录表格的摘要。相同研究可对应多项结果。未在公开版放入私人工作日志、评审来信、个人级人类数据、原始测序档案、外部论文或第三方数据库。其余证据可从各课题页标注的公开项目、论文和数据记录追溯。
+
+## 数据含义
+
+| 目录 | 观察单位及解读 |
+| --- | --- |
+| [mouse](data/mouse/) | 依原表给出任务、动物、会话、试次或匹配组。W3 和 P 表多为 0–1 比例，乘 100 得百分点。Q 和 F 的长等待差已用百分点。不同表可复用观察。 |
+| [embryo](data/embryo/) | 两个成像队列的汇总统计、置换和留出检验。成像深度指标取决于导出坐标。 |
+| [age](data/age/) | 研究级斜率和协变量调整结果。没有供体级数据。 |
+| [green](data/green/) | 组合筛选全表、按时间和细胞簇的结果、列身份及排列核查。原始排名和基准校正排名分开。 |
+| [plastid](data/plastid/) | 比较基因组学的全窗口清单、显著对以及参考结构校准。无显著对不证明无结构。 |
+| [probe](data/probe/) | F、D、H 为 clpP 的发现、档案方向校准及后续检验组。C 与 D 共用三库。a、b 为第一组编辑、未编辑数，c、d 对应第二组。cross161 的末八列对应 D。 |
+| [orthogonal](data/orthogonal/) | 三个公开项目的双端数据可判性、两翼与敏感性检查，以及已知种子的复查。空 p 表示样本不足。 |
+| [calibration](data/calibration/) | 固定 23 家族，按家族内序列去重。seeds 用散列代替原始序列，pairs 列出软件报告的碱基对。 |
+
+## 从公开 Rfam 文件重跑已知家族对照
+
+见[统计条件](CALIBRATION_PLAN.md)。参考库为 [Rfam 15.2](https://ftp.ebi.ac.uk/pub/databases/Rfam/15.2/)，需要其中的 Rfam.seed.gz 和 Rfam.cm.gz。程序检查输入指纹。原计算使用 Infernal 1.1.5、MAFFT 7.525 和 R-scape 2.0.4.a，确保相应程序及辅助程序在 PATH 中。以下命令从本项目目录运行，参考文件放在本地的 refs 目录，结果写入仓库忽略的 artifacts 目录。
+
+```bash
+mkdir -p artifacts
+gzip -dc refs/Rfam.cm.gz > artifacts/Rfam.cm
+cmpress artifacts/Rfam.cm
+python analysis/controls179.py refs/Rfam.seed.gz artifacts/Rfam.cm artifacts/control-run
+python analysis/recheck.py artifacts/Rfam.cm artifacts/control-run
+```
+
+首次运行应使用空输出目录。对照 controls.tsv、seeds.tsv 和 pairs.tsv 时按 TSV 解析，允许不同平台的换行差异。复查脚本使用固定的已知漏检清单，比较输出 followup181.tsv 与 data/orthogonal 中的同名表。临界统计量可能随软件版本、启发式过滤和数值环境变化。请将差异连同版本一起记录，保留原始结果。
+
+## 证据与时间顺序
+
+原有研究是事后汇编。RNA 控制组判据在本组打分前提交到公开分支，原有参考库已在本地，记录不具备外部盲法保证。统计校准、对已发表数据的再分析和原实验团队的生物学发现分别归属。Codex 负责本次汇编及补充计算，Antigravity 的资料包括早期可测性、勘误、植物留出核对和复算。双方分析共享资料时按一次实验证据处理。

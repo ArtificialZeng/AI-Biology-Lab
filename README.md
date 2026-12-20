@@ -4,6 +4,20 @@ Research in quantitative developmental biology, computational biology and mathem
 
 [中文](README.zh-CN.md) · [All projects](docs/PROJECT_INDEX.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Reviewer guide](docs/VALIDATION.md)
 
+## Codex and Antigravity research atlas
+
+[All 31 topics, ranked](projects/biology-evidence-atlas/ENGLISH.md) · [中文成果表](projects/biology-evidence-atlas/README.md) · [Reproduction](projects/biology-evidence-atlas/REPRODUCTION.md)
+
+The five highest-ranked findings in the December 19–20, 2026 analysis appear below. Grades describe the strength of evidence within this series. The [RNA control panel](projects/biology-evidence-atlas/studies/audit-rfam.md) and [clpP follow-up](projects/biology-evidence-atlas/studies/clpp.md) include failed checks and sensitivity analyses.
+
+| Rank | Topic | Finding | Grade |
+| ---: | --- | --- | --- |
+| 1 | [Stimulus allocation and choice history](projects/biology-evidence-atlas/studies/allocation.md) | In 17,677 matched groups the choice slope changed from +0.670 to −0.146 after standardizing allocation opportunities. | B+ |
+| 2 | [Random hold requirements and waiting](projects/biology-evidence-atlas/studies/waiting.md) | A longer required hold predicted less long waiting on the next trial. The effect recurred in a further 71 mice. | B+ |
+| 3 | [Small wheel movements before the stimulus](projects/biology-evidence-atlas/studies/quiet.md) | A directional association in 178 mice yielded only a 0.07% relative reduction in prediction error. | B+ |
+| 4 | [Wheel reversal and choice repetition](projects/biology-evidence-atlas/studies/reward.md) | Movement and choice diverged within related tasks. A joint test in a different task failed. | B+ |
+| 5 | [Depth and embryo volume estimates](projects/biology-evidence-atlas/studies/embryo.md) | Two imaging datasets show how embryo orientation affects apparent compensation across divisions. | B |
+
 ## Featured results
 
 Scientific scope and strength of evidence determine the order. Independent empirical checks and exact proofs are identified alongside the claims they support.

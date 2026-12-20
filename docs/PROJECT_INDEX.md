@@ -4,6 +4,12 @@ Featured research appears first, followed by the remaining project archive. Each
 
 代表成果按首页顺序置顶，其余项目保留完整索引。证据、来源与复现方式见各研究包。
 
+## Codex and Antigravity / 联合研究归档
+
+[Biology evidence atlas](../projects/biology-evidence-atlas/ENGLISH.md) · [31 个课题的中文排序表](../projects/biology-evidence-atlas/README.md) · [复算与适用范围](../projects/biology-evidence-atlas/REPRODUCTION.md)
+
+The December 19–20, 2026 collection covers behavior, imaging, RNA, plant expression and reproducibility audits. Each entry separates its supported claim from its limitations.
+
 ## Featured results / 代表成果
 
 | Project | Directory | Research record |
