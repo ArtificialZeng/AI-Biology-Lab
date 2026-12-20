@@ -44,7 +44,7 @@ def check_docs():
         for name in ["README.md", "ENGLISH.md"]:
             assert "](" + r["record"] + ")" in (HERE / name).read_text(encoding="utf8")
     sources = rows("provenance.tsv")
-    assert len(sources) == 95 and len({r["sha256"] for r in sources}) == 82
+    assert len(sources) == 98 and len({r["sha256"] for r in sources}) == 84
     index = (HERE / "README.md").read_text(encoding="utf-8")
     english = (HERE / "ENGLISH.md").read_text(encoding="utf-8")
     for r in catalog:
@@ -77,7 +77,7 @@ def check_docs():
                 )
             ), p
             tables += 1
-    assert tables == 175
+    assert tables == 192
     print(tables, "embedded tables and", len(sources), "source mappings checked")
     for p in HERE.rglob("*.md"):
         for uri in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf8")):
@@ -93,6 +93,171 @@ def check_docs():
         len(files),
         "data tables, internal links and column counts checked",
     )
+
+
+def check_front_pages():
+    catalog = rows("catalog.tsv")
+    guide = (HERE / "ENGLISH.md").read_text(encoding="utf-8")
+    prefix = "projects/biology-evidence-atlas/"
+    for name in ["README.md", "README.zh-CN.md"]:
+        text = (HERE.parents[1] / name).read_text(encoding="utf-8")
+        section = text.split("## Codex", 1)[1].split("\n## ", 1)[0]
+        ranked = [
+            line for line in section.splitlines() if re.match(r"^\| \d+ \|", line)
+        ]
+        assert len(ranked) == len(catalog)
+        for item, line in zip(catalog, ranked):
+            if name == "README.md":
+                start = "| " + item["rank"] + " | "
+                (ref,) = [l for l in guide.splitlines() if l.startswith(start)]
+            else:
+                ref = "| {rank} | [{topic}]({record}) | {finding} | {grade} |".format(
+                    **item
+                )
+            assert line == ref.replace("](studies/", "](" + prefix + "studies/"), line
+        for uri in re.findall(r"\]\(([^)]+)\)", section):
+            assert (HERE.parents[1] / uri).is_file(), uri
+    print("Both landing pages match all 36 study rows")
+
+
+def check_joint():
+    def joint(name):
+        return rows("data/joint/" + name + ".tsv")
+
+    scores = rows("data/terminal/allSummary305.tsv")
+    units = rows("data/terminal/allBySample305.tsv")
+    for site, effect in [("149", 5.99), ("80", 8.28)]:
+        opts = dict(group="T", geno="K", site=site, mode="main")
+        score = single(scores, **opts)
+        sub = [t for t in units if all(t[k] == v for k, v in opts.items())]
+        assert len(sub) == 3
+        assert round(weighted_delta(sub) * 100, 2) == effect
+        assert all(total(sub, k) == int(score[k]) for k in ["a", "nA", "c", "nB"])
+
+    runs = joint("runs361")
+    assert len({t["sample"] for t in runs}) == len(runs) == 17
+    assert total([t for t in runs if t["group"] == "A"], "n") == 59955268
+    confirm = joint("confirm358")
+    assert len(confirm) == 6 and all(t["first"] == t["second"] for t in confirm)
+    assert total(confirm, "firstOnly") == total(confirm, "secondOnly") == 0
+    for key in ("A", "C", "F", "trim"):
+        sub = [
+            t
+            for t in joint("allUnit345")
+            if t["source"] == key and t["mode"] == "primary"
+        ]
+        summary = single(joint("allScore345"), source=key, group="all", mode="primary")
+        gate = single(joint("allGate345"), source=key)
+        assert len(sub) == int(gate["runs"])
+        assert all(total(sub, k) == int(summary[k]) for k in ["a", "nA", "c", "nB"])
+        if key == "C":
+            assert total(sub, "nA") == total(sub, "nB") == int(gate["passed"]) == 0
+            continue
+        effect = weighted_delta(sub)
+        assert math.isclose(effect, float(summary["weighted"]), abs_tol=1e-10)
+        good = sum(int(s["a"]) * int(s["nB"]) > int(s["c"]) * int(s["nA"]) for s in sub)
+        assert good == int(summary["plus"])
+        if key == "A":
+            passed = (
+                min(min(int(s["nA"]), int(s["nB"])) for s in sub) >= 5
+                and good == len(sub) == 6
+                and min(total(sub, "nA"), total(sub, "nB")) >= 40
+                and effect >= 0.1
+            )
+            assert int(passed) == int(gate["passed"])
+    panel = joint("final350")
+    assert len(panel) == 286
+    selected = {(t["p"], t["q"]) for t in panel if t["both"] == "1"}
+    assert selected == {("12707", "13210"), ("37092", "37161"), ("116494", "116785")}
+    tests = joint("scores356")
+    for gate in joint("gates356"):
+        group = [s for s in tests if all(s[k] == gate[k] for k in ("source", "p", "q"))]
+        pooled = single(group, run="all")
+        sub = [t for t in group if t["run"] != "all"]
+        assert len(sub) == int(gate["runs"])
+        assert total(sub, "n") == int(pooled["n"])
+        wins = sum(
+            float(t["threeLoss"])
+            < min(float(t[k]) for k in ("constantLoss", "fiveLoss"))
+            for t in sub
+        )
+        improves = float(pooled["threeBrier"]) < min(
+            float(pooled[k]) for k in ("constantBrier", "fiveBrier")
+        )
+        assert int(gate["positive"]) == wins
+        assert int(gate["pass"]) == int(
+            wins == len(sub) and improves and min(int(t["n"]) for t in sub) >= 100
+        )
+    print(
+        "Silique contrasts, strict endpoints, 286 pairs and held-out prediction scores checked"
+    )
+
+
+def weighted_delta(group):
+    cells = [tuple(int(r[k]) for k in ("a", "nA", "c", "nB")) for r in group]
+    cells = [(a, b, c, d) for a, b, c, d in cells if b * d]
+    return sum((a * d - b * c) / (b + d) for a, b, c, d in cells) / sum(
+        b * d / (b + d) for _, b, _, d in cells
+    )
+
+
+def check_optima():
+    """Check upper and lower bounds on the cost of exact reweighting."""
+    keys = ("TT", "TC", "CT", "CC")
+
+    def frequencies(row):
+        assert sum(int(row[s]) for s in keys) == int(row["n"])
+        return [int(row[s]) / int(row["n"]) for s in keys]
+
+    def dot(a, b):
+        return sum(x * y for x, y in zip(a, b))
+
+    def check(a, b):
+        assert abs(a - b) < 1.0e-8, (a, b)
+
+    def idx(row):
+        return row["method"], row["target"], row["objective"]
+
+    targets = {r["name"]: frequencies(r) for r in rows("data/joint/targets360.tsv")}
+    templates = {}
+    for r in rows("data/joint/templates360.tsv"):
+        templates.setdefault(r["method"], {})[r["cell"]] = r
+    certs = {
+        idx(r): [float(r[s]) for s in keys] for r in rows("data/joint/dual363.tsv")
+    }
+    weights = {}
+    for r in rows("data/joint/costWeights363.tsv"):
+        weights.setdefault(idx(r), {})[r["cell"]] = r
+    opt = {
+        idx(r): float(r["minimum"])
+        for r in rows("data/joint/cost363.tsv")
+        if r["possible"] == "1"
+    }
+    assert opt.keys() == certs.keys() == weights.keys() and len(opt) == 72
+    for k, best in opt.items():
+        method, target, objective = k
+        cells = templates[method]
+        assert cells.keys() == weights[k].keys()
+        n = sum(int(t["n"]) for t in cells.values())
+        w = [float(weights[k][i]["fitted"]) for i in cells]
+        q = [int(cells[i]["n"]) / n for i in cells]
+        p = [float(weights[k][i]["price"]) for i in cells]
+        distributions = [frequencies(t) for t in cells.values()]
+        y = certs[k]
+        x = targets[target]
+        assert min(w) >= -1.0e-8 and max(p) <= 1.0e-8
+        for a, b in zip(zip(*distributions), x):
+            check(dot(w, a), b)
+        assert all(price + dot(y, t) <= 1.0e-8 for price, t in zip(p, distributions))
+        if objective == "mass":
+            assert min(p) >= -1 - 1.0e-8
+            check(best, sum(abs(a - b) for a, b in zip(w, q)) / 2)
+            check(best, dot(x, y) + dot(p, q))
+        else:
+            assert objective == "peak" and -dot(p, q) <= 1 + 1.0e-8
+            check(best, max(a / b for a, b in zip(w, q)))
+            check(best, dot(x, y))
+    print(len(opt), "primal and dual objective pairs checked")
 
 
 def check_mouse():
@@ -388,6 +553,9 @@ if __name__ == "__main__":
         h, name = line.split("  ", 1)
         assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == h, name
     check_docs()
+    check_front_pages()
+    check_joint()
+    check_optima()
     check_mouse()
     check_plant()
     check_rna()

@@ -4,11 +4,13 @@
 
 [English](README.md) · [完整项目索引](docs/PROJECT_INDEX.md) · [复现说明](docs/REPRODUCIBILITY.md) · [同行评阅指南](docs/VALIDATION.md)
 
-## Codex 与 Antigravity 研究成果
+## Codex 与 Antigravity 的 36 项研究成果
 
-[全部 36 项，按重要性排序](projects/biology-evidence-atlas/README.md) · [复算说明](projects/biology-evidence-atlas/REPRODUCTION.md) · [机器可读目录](projects/biology-evidence-atlas/catalog.tsv)
+[完整证据目录](projects/biology-evidence-atlas/README.md) · [复算指南](projects/biology-evidence-atlas/REPRODUCTION.md) · [下载 TSV](projects/biology-evidence-atlas/catalog.tsv)
 
-下表列出 2026 年 12 月 19–20 日本批研究的前五项。级别仅代表该批成果的内部证据评价。新增[玉米比对偏移](projects/biology-evidence-atlas/studies/maize-end.md)和[拟南芥 rps14 末端与编辑](projects/biology-evidence-atlas/studies/rps14.md)。[已知 RNA 家族漏检校准](projects/biology-evidence-atlas/studies/audit-rfam.md)和 [clpP 末端与编辑](projects/biology-evidence-atlas/studies/clpp.md)另列完整的筛选结果与反证。
+**2026 年 12 月 20 日更新**　36 项课题按证据价值与原创增量排序，最高为 **B+**。等级为项目内部评价。
+
+**最新复核**　第 8 项 [rps14 的双位点分析](projects/biology-evidence-atlas/reports/joint.md)中，新增 6 份样本有 5 份同向，未通过预设检验。另见[角果复核](projects/biology-evidence-atlas/reports/terminal.md)。第 18 项的 [clpP 末端先例](projects/biology-evidence-atlas/reports/priority.md)限制了首创性主张。
 
 | 排名 | 课题名 | 课题与创新概览 | 级别 |
 | ---: | --- | --- | --- |
@@ -17,6 +19,45 @@
 | 3 | [刺激前微动与下一次选择](projects/biology-evidence-atlas/studies/quiet.md) | 两批共 178 只小鼠的滚轮微动方向与下一次选择有关，留出实验室的预测误差仅改善约 0.07%。 | B+ |
 | 4 | [奖励后的运动反转与选择重复](projects/biology-evidence-atlas/studies/reward.md) | 小鼠获奖后更常反向转轮，下一次却更常重复原方向。同类任务内的两种行为可以分离。 | B+ |
 | 5 | [线虫胚胎的成像深度与体积分配](projects/biology-evidence-atlas/studies/embryo.md) | 两套成像资料显示，姐妹细胞在成像轴上的相对位置可以预测体积读数，混合不同朝向会影响跨代关联。 | B |
+
+<details>
+<summary><strong>展开第 6–36 名，查看所有课题、创新概览和级别</strong></summary>
+
+| 排名 | 课题名 | 课题与创新概览 | 级别 |
+| ---: | --- | --- | --- |
+| 6 | [强刺激下的错误起步与纠正](projects/biology-evidence-atlas/studies/denominator.md) | 186 只小鼠、417,764 条可比试次中，强刺激下先转错的概率更低。只看先转错者会高估总体纠正收益。 | B |
+| 7 | [玉米 rps14 末端比对偏移](projects/biology-evidence-atlas/studies/maize-end.md) | 玉米两库长端群中可配对的 662 条记录在保留接头时都偏移一位，去接头后全部恢复。三个对照组合中为 0/7,388。 | B |
+| 8 | [拟南芥 rps14 相邻末端与编辑状态](projects/biology-evidence-atlas/studies/rps14.md) | 15 个野生型样本中，短端群在两个已知位置的编辑样比例合计高 4.24 和 8.56 个百分点。非平局样本分别有 11/13、13/14 同向。 | B |
+| 9 | [陆生植物 psaC 末端与共变](projects/biology-evidence-atlas/studies/plastid.md) | 11,691 条被子植物参考记录进入筛查。六库 1,579 条长读段同时覆盖既定两端，777 条满足更严接头条件。 | B |
+| 10 | [恒光下 LHCA2 与 LHCA4 排序](projects/biology-evidence-atlas/studies/antenna.md) | 叶肉细胞核中，两种天线基因的相对读数在早晚换位。另一实验室 8 库的合计比值晚晨比为 3.211。 | B |
+| 11 | [训练阶段与刺激历史](projects/biology-evidence-atlas/studies/training.md) | 230 只小鼠的纵向记录显示，训练后期清晰目标与随后 1 至 3 次选择的关联更强。 | B |
+| 12 | [视听冲突中的动作重复](projects/biology-evidence-atlas/studies/modality.md) | 视听线索左右交换后，获奖小鼠更常选择刚才作答的方向。 | B |
+| 13 | [ABCI11 的远端剪接与 83 nt 外显子](projects/biology-evidence-atlas/studies/abci11.md) | 三类远端连接在两项后续研究中有 6、2、2 条新记录。83 nt 形式还有跨物种支持。 | B，注释 |
+| 14 | [U36a 与 U38 间的长 RNA](projects/biology-evidence-atlas/studies/u36.md) | 七个档案共 11 条读段满足原比对要求，严格接头两侧连续匹配的有 6 条。 | B，注释 |
+| 15 | [年龄与内含子长度的条件关联](projects/biology-evidence-atlas/studies/aging.md) | 在肌肉样本加入核糖体占比后，条件斜率从 +0.01488 降至 +0.01023，名义 p 从 0.0302 变为 0.1574。 | B− |
+| 16 | [水稻 rps14 编辑与跨物种外推](projects/biology-evidence-atlas/studies/rice-edit.md) | 水稻 C80 严格读法为 251/275 对 85/97，差 3.64 个百分点，分层 p = 0.310。第三库的两种辅助判读出现同向差异。 | C+ |
+| 17 | [22 个叶绿体编辑位置的跨研究预测](projects/biology-evidence-atlas/studies/edit-prediction.md) | 22 个已知位置中 16 个提供判别信息，14 个 AUC 高于 0.5。位点等权均值为 0.660，更严格匹配后为 0.494。 | C+ |
+| 18 | [clpP 两个 3′ 末端与编辑状态](projects/biology-evidence-atlas/studies/clpp.md) | 预先指定的外部四库均同向，69,942 位点的编辑读数为 751/791 对 734/1,181，合并差 32.8 个百分点。 | C+ |
+| 19 | [强光下 LHCB4 三成员的相对变化](projects/biology-evidence-atlas/studies/light.md) | 幼苗强光响应在多项研究中可复算，LHCB4.3 相对于 LHCB4.2 的蛋白丰度也有同向观察。 | C+ |
+| 20 | [恢复阶段与持续强光的交互](projects/biology-evidence-atlas/studies/recovery.md) | 强光后恢复和持续强光的 LHCB4.3/4.2 比值，在对照及抑制条件下分别为 1.444 和 0.828，相除约 1.744。 | C+ |
+| 21 | [PsbQ 丰度与光照时段](projects/biology-evidence-atlas/studies/psbq.md) | 比较了 PsbQ1 与 PsbQ2 在幼叶和光照变化下的相对读数，并复核了恒温与升温条件。 | C+ |
+| 22 | [水稻叶片的共同迁移与拷贝归属](projects/biology-evidence-atlas/studies/rice.md) | 在两个候选组合中，修订分析找回组合 11，组合 19 在一项水稻研究中有共同变化。 | C+ |
+| 23 | [PPD5 与 PsbP1 的类囊体分布](projects/biology-evidence-atlas/studies/lumen.md) | 组合 16 的分布差可以重算。纳入同家族成员后，类似差别也见于其他蛋白。 | C+ |
+| 24 | [ndhD 起始位点与上游边界](projects/biology-evidence-atlas/studies/ndhd.md) | 原先预测内部窗口编辑较多。六库反向，119/342 对 253/457，后续三库为 27/67 对 69/95。 | 探索 |
+| 25 | [单个细胞标签下的短间隔交换聚集](projects/biology-evidence-atlas/studies/crossover.md) | 同一项研究预留的 10 位供体中，2.62% 的受评交换记录所在组涵盖 71.16% 的紧密三联中心。 | 单研究 |
+| 26 | [其他天然 RNA 接头与 SnoR92](projects/biology-evidence-atlas/studies/native.md) | 长短两种剪接形式已有先例。SnoR92 在 6,800 万对中有 13 对符合筛查，新增叶片 2,800 万对没有补充支持。 | 探索 |
+| 27 | [已知 RNA 家族的漏检校准](projects/biology-evidence-atlas/studies/audit-rfam.md) | 23 组已知家族的 687 条去重抽样种子有 28 条未达到自身模型阈值。只有 3 组通过两对共变主判据。 | 方法核查 |
+| 28 | [毛果杨归档重复与长读段独立性](projects/biology-evidence-atlas/studies/archive-identity.md) | 毛果杨 16 个运行形成 8 对完全相同的序列多重集。另一项研究的两个 PacBio 归档均显示相邻行高度反向相似。 | 数据核查 |
+| 29 | [玉米汇总表与拟南芥样本对应](projects/biology-evidence-atlas/studies/audit-matrix.md) | 按行键重建玉米数据后，对比值由 2.932 改为 1.570。另有 GSE147962 的 48 列对应冲突及 PRJNA817005 的六列排列分歧。 | 数据核查 |
+| 30 | [核仁 RNA 注释区间和多拷贝归属](projects/biology-evidence-atlas/studies/audit-sno.md) | 13 项提名没有一项通过共同条件。六库核查区分注释扩展规则、MIR4221 邻近信号和 SnoR80 多处归属。 | 数据核查 |
+| 31 | [盐背景下的光热交互](projects/biology-evidence-atlas/studies/saltheat.md) | 原比值 10.22 在追加资料中降至 1.35，另一个团队还出现反向。100 个基因的对照将分歧定位到特定条件。 | 撤回解释 |
+| 32 | [分裂间隔的跨代记忆](projects/biology-evidence-atlas/studies/division.md) | 核对四批单细胞谱系资料的树深、删失及可用的时间错位比较。 | 未区分 |
+| 33 | [翻译停顿与周转资料的可比性](projects/biology-evidence-atlas/studies/translation.md) | 核对公开样本的物种、测量类型及实验室复用，纠正跨数据集配对。 | 停止 |
+| 34 | [tRNA 修饰与片段分布](projects/biology-evidence-atlas/studies/trna.md) | 全长 tRNA 与切割片段来自不同记录，原有说法超出测量能力。 | 停止 |
+| 35 | [拟南芥交换模式的可辨性](projects/biology-evidence-atlas/studies/exchange.md) | 分析干涉模型、位置分辨率及植株聚类。更正替入比例为 6/250，即 2.4%。 | 未区分 |
+| 36 | [HARP-GExY 邻近关联](projects/biology-evidence-atlas/studies/harp.md) | 初报混用 630,814 和 615,253 两个分母。严格口径为 6/8 下游，候选未进入统一排名。 | 封存，未过 M2 |
+
+</details>
 
 ## 代表成果
 

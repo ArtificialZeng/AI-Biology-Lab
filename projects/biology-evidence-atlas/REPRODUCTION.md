@@ -57,3 +57,13 @@ python analysis/recheck.py artifacts/Rfam.cm artifacts/control-run
 - [末端预测及原始反例](reports/strand.md)对应 [strand](data/strand/)。summary193 和 loci193 给出跨研究结果，bulk207 和 mixture207 对照组成预测。
 - [跨物种和比对复核](reports/cross.md)对应 [independent](data/independent/)。testsummary241 中 full、pairs、shiftedRestored 分别是原数、可配对数、偏移后恢复数。毛果杨按相同序列多重集保留一份。
 - [种子与角果](reports/seeds.md)对应 [pai](data/pai/)。sources261 中 F 为已分析的花样本，排除 F 后 18 个运行合并得到 15 个样本。primary 是主比较，A 端 36828，B 端 36827，坐标均自 1 开始。AT、AC、BT、BC 为两端的 T 和 C 计数，diff 为比例差。代码从公开的逐条判读重建每份样本的四格表，以整数权重重算固定边际双侧概率，并对阶段差异枚举全部分组。补充比较单独列示，原始结果保留了失败与不可判两种情形。
+
+## 第 17 和 18 轮补充检验
+
+[角果复核](reports/terminal.md)和[地上部样本](reports/joint.md)归入第 8 项。[先例记录](reports/priority.md)同步解释第 18 项。来源指纹增加两个本地报告的三次映射，公开报告用仓库相对链接。本轮新增的 terminal 和 joint 表中，缺失或不适用的字段记为 NA。各课题沿用已有等级。
+
+- [terminal](data/terminal/) 的 allBySample305 和 allSummary305 按材料、基因型、重复和模型记录。T、K、main 分别指角果、双突变和主口径。AT、AC、BT、BC 是两端各自的 T、C 计数。
+- [joint](data/joint/) 的 runs361 记录 17 份文库，archives361 给出新增归档的校验信息。confirm358 记录按 15 个字段逐条比对的结果。allUnit345 和 allScore345 以 a/nA 表示长组，c/nB 表示短组，按分母乘积除以两组分母之和加权。allGate345 区分主要检验和辅助比较。fullStats348 使用较宽的比对口径，不能替换主要检验。
+- final350 和 pairs350 保留纳入和未纳入的全部 286 对。scores356 与 gates356 检验外推预测。3′ 与 5′ 的模型均只用旧 F 六库训练，F 中四份文库与 A 来自同一项目，使用不同样本。表中每个模型的损失为自然对数损失，越低越好。
+- templates360、targets360、bounds360 及 mixture360 描述不同模板的配平误差。cost363 按精确配平求最小权重变化。mass 是权重总变差，peak 是各坐标相对权重倍数中的最大值。costWeights363 给出可行权重和不等式乘子，dual363 给出四个状态的等式乘子。检查脚本逐项比较原问题和对偶目标，容差为 10⁻⁸。
+- 主检查还逐行核对仓库两份首页与成果目录的排名、链接、文字和等级。验证从汇总及逐样本表开始，不包含原始测序数据重比对，也不以归档中的读段数量代替生物学重复。
