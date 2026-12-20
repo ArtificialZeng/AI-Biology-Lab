@@ -10,7 +10,7 @@
 python -I projects/biology-evidence-atlas/analysis/verify.py
 ```
 
-脚本核验本项目的 SHA256SUMS、表头和列数、31 项中英文目录及内部链接，复算或核对以下主要数字。
+脚本核验本项目的 SHA256SUMS、表头和列数、36 项中英文目录及内部链接，复算或核对以下主要数字。
 
 - 小鼠任务中的分配机会、静止要求、留出预测误差与错误起步分母。
 - 35 个可评分组合、720 种列排列、48 列核查、228 个植物结构窗口及 17 库覆盖。
@@ -49,3 +49,11 @@ python analysis/recheck.py artifacts/Rfam.cm artifacts/control-run
 ## 证据与时间顺序
 
 原有研究是事后汇编。RNA 控制组判据在本组打分前提交到公开分支，原有参考库已在本地，记录不具备外部盲法保证。统计校准、对已发表数据的再分析和原实验团队的生物学发现分别归属。Codex 负责本次汇编及补充计算，Antigravity 的资料包括早期可测性、勘误、植物留出核对和复算。双方分析共享资料时按一次实验证据处理。
+
+## 新增植物结果
+
+本次公开了三轮计算中的关键判读和汇总计数。完整测序档案由原研究项目提供。公开的核对程序不下载归档，也不从仪器信号重做比对。来源指纹表中的报告散列对应本地分析原稿。公开版略去本地操作说明，报告文件本身的公开散列见 SHA256SUMS。
+
+- [末端预测及原始反例](reports/strand.md)对应 [strand](data/strand/)。summary193 和 loci193 给出跨研究结果，bulk207 和 mixture207 对照组成预测。
+- [跨物种和比对复核](reports/cross.md)对应 [independent](data/independent/)。testsummary241 中 full、pairs、shiftedRestored 分别是原数、可配对数、偏移后恢复数。毛果杨按相同序列多重集保留一份。
+- [种子与角果](reports/seeds.md)对应 [pai](data/pai/)。sources261 中 F 为已分析的花样本，排除 F 后 18 个运行合并得到 15 个样本。primary 是主比较，A 端 36828，B 端 36827，坐标均自 1 开始。AT、AC、BT、BC 为两端的 T 和 C 计数，diff 为比例差。代码从公开的逐条判读重建每份样本的四格表，以整数权重重算固定边际双侧概率，并对阶段差异枚举全部分组。补充比较单独列示，原始结果保留了失败与不可判两种情形。
