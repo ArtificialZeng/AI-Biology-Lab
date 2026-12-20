@@ -6,6 +6,8 @@ Codex and Antigravity analyzed published data from other research groups. Result
 
 B+ denotes repeatable findings within related tasks. B covers bounded observations or confirmation of prior annotations, B− denotes a sensitive local result and C+ denotes a candidate association. These internal grades carry no external review or discovery priority. No result reached the project's top tier.
 
+Rounds 17 and 18 extend the existing studies. See the [silique analysis](reports/terminal.md), [joint RNA measurements](reports/joint.md) and [prior work](reports/priority.md). The 36 topics retain their grades.
+
 | Rank | Topic | Finding and limits | Evidence |
 | ---: | --- | --- | --- |
 | 1 | [Stimulus allocation and choice history](studies/allocation.md) | In 17,677 matched groups the choice slope changed from +0.670 to −0.146 after standardizing allocation opportunities. | B+ |
