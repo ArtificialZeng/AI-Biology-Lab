@@ -35,17 +35,29 @@ def single(v, **filters):
 
 def check_docs():
     catalog = rows("catalog.tsv")
-    assert [int(r["rank"]) for r in catalog] == list(range(1, 42))
-    assert len({r["record"] for r in catalog}) == 41
-    levels = {"B+": 0, "B": 1, "B，注释": 1, "B−": 2, "C+": 3}
-    grades = [levels.get(r["grade"], 4) for r in catalog]
-    assert grades == sorted(grades)
+    assert [int(r["rank"]) for r in catalog] == list(range(1, 48))
+    records = {r["record"] for r in catalog}
+    assert len(records) == 47
+    assert records == {
+        str(p.relative_to(HERE)) for p in (HERE / "studies").glob("*.md")
+    }
+    # Rank reflects contribution. The evidence grade is a separate field.
+    assert [Path(r["record"]).stem for r in catalog[:3]] == [
+        "gapdh",
+        "allocation",
+        "waiting",
+    ]
     for r in catalog:
         assert r["topic"] in (HERE / r["record"]).read_text(encoding="utf8")
         for name in ["README.md", "ENGLISH.md"]:
             assert "](" + r["record"] + ")" in (HERE / name).read_text(encoding="utf8")
     sources = rows("provenance.tsv")
-    assert len(sources) == 110 and len({r["sha256"] for r in sources}) == 95
+    assert len(sources) == 155 and len({r["sha256"] for r in sources}) == 135
+    assert {r["topic"] for r in sources} == {Path(s).stem for s in records}
+    assert all(re.fullmatch("[a-f0-9]{64}", r["sha256"]) for r in sources)
+    assert len({(r["topic"], r["source"], r["report"]) for r in sources}) == len(
+        sources
+    )
     index = (HERE / "README.md").read_text(encoding="utf-8")
     english = (HERE / "ENGLISH.md").read_text(encoding="utf-8")
     for r in catalog:
@@ -78,7 +90,7 @@ def check_docs():
                 )
             ), p
             tables += 1
-    assert tables == 195
+    assert tables == 203
     print(tables, "embedded tables and", len(sources), "source mappings checked")
     for p in HERE.rglob("*.md"):
         for uri in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf8")):
@@ -568,6 +580,7 @@ if __name__ == "__main__":
     check_docs()
     check_front_pages()
     runpy.run_path(str(HERE / "analysis/splicing.py"), run_name="__main__")
+    runpy.run_path(str(HERE / "analysis/closeout.py"), run_name="__main__")
     check_joint()
     check_optima()
     check_mouse()

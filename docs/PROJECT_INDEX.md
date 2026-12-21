@@ -6,9 +6,11 @@ Featured research appears first, followed by the remaining project archive. Each
 
 ## Codex and Antigravity / 联合研究归档
 
-[Biology evidence atlas](../projects/biology-evidence-atlas/ENGLISH.md) · [41 个课题的中文排序表](../projects/biology-evidence-atlas/README.md) · [复算与适用范围](../projects/biology-evidence-atlas/REPRODUCTION.md)
+[Biology evidence atlas](../projects/biology-evidence-atlas/ENGLISH.md) · [47 个课题的中文排序表](../projects/biology-evidence-atlas/README.md) · [复算与适用范围](../projects/biology-evidence-atlas/REPRODUCTION.md)
 
-The December 19–21, 2026 collection covers behavior, imaging, RNA splicing, plant expression and reproducibility audits. Each entry separates its supported claim from its limitations.
+The December 19–21, 2026 collection ranks contributions across behavior, imaging, RNA splicing, plants, archaeal RNA and reproducibility. The [closing report](../projects/biology-evidence-atlas/reports/archaea.md) separates computational candidates from known controls and missing observations.
+
+本轮研究已停止。中英文首页按创新贡献列出全部 47 项。新增六项涵盖古菌候选与复核，沿用原有 41 项的证据等级。
 
 ## Featured results / 代表成果
 
