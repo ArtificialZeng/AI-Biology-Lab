@@ -4,6 +4,8 @@
 
 [English](README.md) · [完整项目索引](docs/PROJECT_INDEX.md) · [复现说明](docs/REPRODUCIBILITY.md) · [同行评阅指南](docs/VALIDATION.md)
 
+[证据更正](projects/assembly-count-note/README.zh-CN.md) · 某历史候选在 38 个组装中的 4 个各有两条命中，功能仍未确定。
+
 ## Codex 与 Antigravity 的 47 项研究成果
 
 [完整证据目录](projects/biology-evidence-atlas/README.md) · [古菌研究结项记录](projects/biology-evidence-atlas/reports/archaea.md) · [复算指南](projects/biology-evidence-atlas/REPRODUCTION.md) · [下载 TSV](projects/biology-evidence-atlas/catalog.tsv)
