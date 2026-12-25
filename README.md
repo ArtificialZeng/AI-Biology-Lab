@@ -4,6 +4,8 @@ Research in quantitative developmental biology, computational biology and mathem
 
 [中文](README.zh-CN.md) · [All projects](docs/PROJECT_INDEX.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Reviewer guide](docs/VALIDATION.md)
 
+[Evidence note](projects/assembly-count-note/README.md) · Four of 38 assemblies had two recorded hits for one historical candidate. Its function remains unresolved.
+
 ## Codex and Antigravity · 47 ranked studies
 
 [Evidence atlas](projects/biology-evidence-atlas/ENGLISH.md) · [中文成果表](projects/biology-evidence-atlas/README.md) · [Archaeal review](projects/biology-evidence-atlas/reports/archaea.md) · [Reproduction](projects/biology-evidence-atlas/REPRODUCTION.md) · [TSV](projects/biology-evidence-atlas/catalog.tsv)
